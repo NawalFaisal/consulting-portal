@@ -4,15 +4,15 @@ Consulting Portal — CPSC 3720
 
 | ID | Date | Severity | Status | Summary |
 |---|---|---|---|---|
-| BUG-01 | 5 Dec 2026 | Major | Fixed | Site root returned 404 while the API was live |
-| BUG-02 | 1 Dec 2026 | Major | Open | API accepts an invalid email address on an inquiry |
-| BUG-03 | 1 Dec 2026 | Minor | Open | API accepts an inquiry with every field empty |
+| BUG-01 | 6 Dec 2026 | Major | Fixed | Site root returned 404 while the API was live |
+| BUG-02 | 7 Dec 2026 | Major | Open | API accepts an invalid email address on an inquiry |
+| BUG-03 | 7 Dec 2026 | Minor | Open | API accepts an inquiry with every field empty |
 
 ---
 
 ## BUG-01. Site root returned 404 while the API was live
 
-**Found.** December 5, 2026, manual testing.
+**Found.** December 6, 2026, manual testing.
 
 **Symptom.** With uvicorn running and all 18 tests passing, GET / returned
 {"detail":"Not Found"} in the browser. The server log showed 404 Not Found for /,
@@ -32,7 +32,7 @@ TestClient.
 
 ## BUG-02. API accepts an invalid email address on an inquiry
 
-**Found.** December 1, 2026, exploratory testing with curl against the running server.
+**Found.** December 7, 2026, exploratory testing with curl against the running server.
 
 **Symptom.** Posting an inquiry with "email": "not-an-email" is accepted and stored.
 
@@ -65,7 +65,7 @@ reached, matching the behaviour already in place for missing fields.
 
 ## BUG-03. API accepts an inquiry with every field empty
 
-**Found.**  December 1, 2026, exploratory testing with curl.
+**Found.**  December 7, 2026, exploratory testing with curl.
 
 **Symptom.** Posting an inquiry with every string field set to "" is accepted and
 stored as a row with an ID.
@@ -91,3 +91,4 @@ InquiryCreate.
 **Status.** Open. Carried into Section 7 as a known limitation.
 
 ---
+
