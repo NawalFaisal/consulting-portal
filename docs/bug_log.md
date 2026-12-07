@@ -4,9 +4,9 @@ Consulting Portal — CPSC 3720
 
 | ID | Date | Severity | Status | Summary |
 |---|---|---|---|---|
-| BUG-01 | 6 Dec 2026 | Major | Fixed | Site root returned 404 while the API was live |
-| BUG-02 | 7 Dec 2026 | Major | Open | API accepts an invalid email address on an inquiry |
-| BUG-03 | 7 Dec 2026 | Minor | Open | API accepts an inquiry with every field empty |
+| BUG-01 | 5 Dec 2026 | Major | Fixed | Site root returned 404 while the API was live |
+| BUG-02 | 1 Dec 2026 | Major | Open | API accepts an invalid email address on an inquiry |
+| BUG-03 | 1 Dec 2026 | Minor | Open | API accepts an inquiry with every field empty |
 
 ---
 
