@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit an inquiry</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Amal Omar</h1>
+    <p>R&amp;D chemist &middot; independent lithium extraction consultant</p>
+    <nav>
+      <a href="/">Services</a>
+      <a href="/inquiry.html" class="active">Submit an inquiry</a>
+      <a href="/booking.html">Book a consultation</a>
+      <a href="/admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Tell us about your project</h2>
+    <form id="inquiry-form">
+      <label>Company
+        <input name="company_name" required>
+      </label>
+      <label>Your name
+        <input name="contact_name" required>
+      </label>
+      <label>Email
+        <input name="email" type="email" required>
+      </label>
+      <label>What do you need help with?
+        <textarea name="message" required></textarea>
+      </label>
+      <button type="submit">Send inquiry</button>
+    </form>
+    <div id="message"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/inquiry.js"></script>
+</body>
+</html>

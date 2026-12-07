@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Amal Omar</h1>
+    <p>R&amp;D chemist &middot; independent lithium extraction consultant</p>
+    <nav>
+      <a href="/">Services</a>
+      <a href="/inquiry.html">Submit an inquiry</a>
+      <a href="/booking.html">Book a consultation</a>
+      <a href="/admin.html" class="active">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="login-section">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Username
+          <input name="username" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" required>
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+      <div id="login-error"></div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="row">
+        <h2>Inquiries</h2>
+        <button id="logout">Sign out</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Company</th><th>Contact</th><th>Message</th><th>Status</th></tr>
+        </thead>
+        <tbody id="inquiry-rows"></tbody>
+      </table>
+
+      <h2>Upcoming consultations</h2>
+      <ul class="bookings" id="booking-list"></ul>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
