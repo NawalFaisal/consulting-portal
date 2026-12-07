@@ -2,11 +2,8 @@
 
 A web portal and REST API for an independent R&D chemistry consultant. Lists
 services, collects project inquiries, books consultations without
-double-booking, and gives the consultant a dashboard to track her client
+double-booking, and gives the consultant a dashboard to track client
 pipeline.
-
-CPSC 4660 is a different course; this is **CPSC 3720**, University of
-Lethbridge, Fall 2026. Built for a real stakeholder, Amal Omar.
 
 ## Stack
 
@@ -58,7 +55,7 @@ exceptions into status codes.
 
 - Sessions are held in memory and are lost when the server restarts. There is
   no server-side logout.
-- Password hashing is salted SHA-256 rather than bcrypt. Fine for a one-user
+- Password hashing is SHA-256. Fine for a one-user
   local demo, not for deployment.
 - `POST /inquiries` accepts an invalid email address and accepts empty strings.
   The browser form blocks both, the API does not. See BUG-02 and BUG-03 in

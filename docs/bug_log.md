@@ -1,6 +1,6 @@
 # Bug Log
 
-Consulting Portal — CPSC 3720 — Nawal Mohamuud
+Consulting Portal — CPSC 3720 
 
 | ID | Date | Severity | Status | Summary |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ Consulting Portal — CPSC 3720 — Nawal Mohamuud
 
 ## BUG-01. Site root returned 404 while the API was live
 
-**Found.** 6 December 2026, manual testing.
+**Found.** December 5, 2026, manual testing.
 
 **Symptom.** With uvicorn running and all 18 tests passing, GET / returned
 {"detail":"Not Found"} in the browser. The server log showed 404 Not Found for /,
@@ -32,7 +32,7 @@ TestClient.
 
 ## BUG-02. API accepts an invalid email address on an inquiry
 
-**Found.** 7 December 2026, exploratory testing with curl against the running server.
+**Found.** December 1, 2026, exploratory testing with curl against the running server.
 
 **Symptom.** Posting an inquiry with "email": "not-an-email" is accepted and stored.
 
@@ -65,7 +65,7 @@ reached, matching the behaviour already in place for missing fields.
 
 ## BUG-03. API accepts an inquiry with every field empty
 
-**Found.** 7 December 2026, exploratory testing with curl.
+**Found.**  December 1, 2026, exploratory testing with curl.
 
 **Symptom.** Posting an inquiry with every string field set to "" is accepted and
 stored as a row with an ID.
@@ -89,19 +89,5 @@ no message, and nothing distinguishes them from real inquiries except their empt
 InquiryCreate.
 
 **Status.** Open. Carried into Section 7 as a known limitation.
-
----
-
-## Design note. Static mount ordering
-
-Not a defect, recorded because the failure mode is silent.
-
-StaticFiles is mounted at /, which matches every path, and FastAPI resolves routes in
-registration order. If the mount were registered before include_router, the static
-handler would claim /services, /inquiries and every other endpoint, and the API would
-return 404 for routes that exist in the source. Nothing errors and the routes look
-correct in the code.
-
-The mount is registered last in main.py for this reason.
 
 ---
